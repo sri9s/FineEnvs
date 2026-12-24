@@ -79,7 +79,7 @@ Tools:         ['get_history', 'guess']
 ## SFT data
 
 `data/` has a solver that plays this environment and saves its wins as SFT examples, plus the
-train / val / test word splits it uses. It only makes the data; there is no training script here.
+train / val / test word splits it uses. `train.py` uses the word splits, not the solver games.
 
 ```bash
 uv run python data/build_dataset.py                                  # train / val / test words
@@ -110,6 +110,9 @@ are written to `data/sft/`, which git ignores.
 | `env.py` | `WordleToolkit` class wrapping the shared `WordleGame`. |
 | `data/build_dataset.py` | Splits the game's words into `train.jsonl`, `val.jsonl` and `test.jsonl`. |
 | `data/generate_sft_data.py` | The solver. Its vocabulary is `sft_words.txt`. |
+| `train.py` | GRPO training with TRL. `--check` tests the data and environment without a GPU. |
+| `launch_hf_job.sh` | Runs `train.py` on Hugging Face Jobs. |
+| `experiments/run_batch.py` | Plays one word many times and saves each game under `experiments/logs/`, which git ignores. |
 | `pyproject.toml` | `verifiers` + rollout-side `openai`, `python-dotenv`. |
 
 The `WordleGame` itself lives at `00-environments-101/envs/wordle/game.py` (sibling), shared across all six framework folders.
