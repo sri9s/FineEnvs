@@ -53,12 +53,24 @@ class WordleToolkit:
             self._game = WordleGame(answer=self._answer)
 
     def guess(self, word: str) -> str:
-        """Submit a 5-letter word guess to the Wordle game.
+        """Submit a 5-letter word guess to the Wordle game. You have 6 guesses.
 
-        The game will respond with colored feedback:
-        🟩 = correct letter in correct position
-        🟨 = correct letter in wrong position
-        ⬛ = letter not in the word
+        The feedback has exactly one symbol per letter, in the same order as your guess:
+        the 1st symbol is for the 1st letter, the 2nd for the 2nd, and so on.
+        🟩 = letter is in the correct position
+        🟨 = letter is in the word but in a different position
+        ⬛ = letter is not in the word, or, if your guess has this letter more than once,
+            the word has no more copies of it. Each copy in the word is matched once.
+            Example: if the answer is MOVIE and you guess EERIE, the feedback is ⬛⬛⬛🟩🟩
+            (E⬛ E⬛ R⬛ I🟩 E🟩). MOVIE has only one E, and the green E uses it, so the
+            other two E's are ⬛ even though E is in the word.
+
+        Before reasoning about a result, write each letter of your guess next to its
+        symbol. For example, if "slate" returns 🟨⬛⬛⬛🟩, write: S🟨 L⬛ A⬛ T⬛ E🟩.
+
+        Keep your reasoning short: you do not need to list every possible word. Every
+        turn must end with a call to this tool. Writing a word in your reply does not
+        submit it, and a turn without a tool call ends the game.
 
         Args:
             word: A 5-letter English word guess.

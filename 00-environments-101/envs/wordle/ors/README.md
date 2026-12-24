@@ -67,6 +67,7 @@ Discovered 2 tools: ['get_history', 'guess']
 | `TASK_INDEX` | `0` | Which task in the train split. |
 | `ROLLOUT_MODEL` | `Qwen/Qwen3-Coder-480B-A35B-Instruct:together` | If contains `:` → HF Router. Else → OpenAI native. |
 | `MAX_TURNS` | `6` | One turn per allowed guess. |
+| `MAX_COMPLETION_TOKENS` | `1024` | Output-token cap per model turn. At 256, turns that reason before guessing were cut off mid-sentence with no tool call, ending the game early. |
 
 ## What's in this folder
 

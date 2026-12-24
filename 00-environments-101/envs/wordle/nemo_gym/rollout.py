@@ -28,6 +28,7 @@ load_dotenv(REPO_ROOT / ".env")
 ENV_URL = os.environ.get("NEMO_GYM_URL", "https://fineenvs-wordle-nemo-gym.hf.space")
 MODEL = os.environ.get("ROLLOUT_MODEL", "Qwen/Qwen3-Coder-480B-A35B-Instruct:together")
 MAX_TURNS = int(os.environ.get("MAX_TURNS", "6"))
+MAX_COMPLETION_TOKENS = int(os.environ.get("MAX_COMPLETION_TOKENS", "1024"))
 
 TOOLS = [
     {
@@ -93,7 +94,7 @@ def main() -> int:
     for turn in range(1, MAX_TURNS + 1):
         print(f"──── turn {turn} ────────────────────────────────────────")
         r = llm.chat.completions.create(
-            model=MODEL, messages=messages, tools=TOOLS, max_completion_tokens=256
+            model=MODEL, messages=messages, tools=TOOLS, max_completion_tokens=MAX_COMPLETION_TOKENS
         )
         msg = r.choices[0].message
         if msg.content:

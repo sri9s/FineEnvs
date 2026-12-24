@@ -64,6 +64,7 @@ Provider: hf-router    Model: Qwen/Qwen3-Coder-480B-A35B-Instruct:together
 | `NEMO_GYM_URL` | `https://fineenvs-wordle-nemo-gym.hf.space` | NeMo Gym server URL. |
 | `ROLLOUT_MODEL` | `Qwen/Qwen3-Coder-480B-A35B-Instruct:together` | If contains `:` → HF Router. Else → OpenAI native. |
 | `MAX_TURNS` | `6` | One turn per allowed guess. |
+| `MAX_COMPLETION_TOKENS` | `1024` | Output-token cap per model turn. At 256, turns that reason before guessing were cut off mid-sentence with no tool call, ending the game early. |
 
 ## What's in this folder
 

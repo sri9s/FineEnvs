@@ -25,6 +25,7 @@ SPLIT = os.environ.get("ORS_SPLIT", "train")
 TASK_INDEX = int(os.environ.get("TASK_INDEX", "0"))
 MODEL = os.environ.get("ROLLOUT_MODEL", "Qwen/Qwen3-Coder-480B-A35B-Instruct:together")
 MAX_TURNS = int(os.environ.get("MAX_TURNS", "6"))
+MAX_COMPLETION_TOKENS = int(os.environ.get("MAX_COMPLETION_TOKENS", "1024"))
 
 SYSTEM = """You are playing Wordle. Use the `guess` tool with a 5-letter word.
 
@@ -96,7 +97,7 @@ def main() -> int:
         for turn in range(1, MAX_TURNS + 1):
             print(f"──── turn {turn} ────────────────────────────────────────")
             r = llm.chat.completions.create(
-                model=MODEL, messages=messages, tools=tools, max_completion_tokens=256
+                model=MODEL, messages=messages, tools=tools, max_completion_tokens=MAX_COMPLETION_TOKENS
             )
             msg = r.choices[0].message
             if msg.content:

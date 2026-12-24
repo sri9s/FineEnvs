@@ -72,7 +72,9 @@ Tools:         ['get_history', 'guess']
 | Variable | Default | Purpose |
 |---|---|---|
 | `ROLLOUT_MODEL` | `Qwen/Qwen3-Coder-480B-A35B-Instruct:together` | Provider auto-detect by `:` suffix. |
-| `MAX_TURNS` | `6` | Hard cap matching Wordle's 6-guess limit. |
+| `MAX_TURNS` | `6` | Valid guesses allowed, matching Wordle's 6-guess limit. Turns spent on `get_history()` or an invalid guess don't count. |
+| `MAX_EXTRA_TURNS` | `6` | Extra model turns allowed beyond `MAX_TURNS`, for `get_history()` calls and invalid guesses, so a model that never guesses still stops. |
+| `MAX_COMPLETION_TOKENS` | `2048` | Output-token cap per model turn. At 256, turns that reason before guessing were cut off mid-sentence with no tool call, ending the game early; for Qwen3.5-9B, 2048 fits 97% of its guessing turns. |
 
 ## What's in this folder
 

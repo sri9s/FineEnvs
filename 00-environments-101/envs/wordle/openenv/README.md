@@ -86,6 +86,7 @@ Discovered 3 tools: ['guess', 'get_history', 'reset_game']
 | `OPENENV_URL` | `https://fineenvs-wordle-openenv.hf.space` | OpenEnv server URL. |
 | `ROLLOUT_MODEL` | `Qwen/Qwen3-Coder-480B-A35B-Instruct:together` | If contains `:` → HF Router. Else → OpenAI native. |
 | `MAX_TURNS` | `8` | Hard cap (Wordle allows 6 guesses + a couple of slack turns for `reset_game` etc.). |
+| `MAX_COMPLETION_TOKENS` | `1024` | Output-token cap per model turn. At 256, turns that reason before guessing were cut off mid-sentence with no tool call, ending the game early. |
 
 ## What's in this folder
 

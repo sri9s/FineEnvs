@@ -76,6 +76,7 @@ FINAL  cumulative_reward=0.4  done=True
 |---|---|---|
 | `ROLLOUT_MODEL` | `Qwen/Qwen3-Coder-480B-A35B-Instruct:together` | Provider auto-detect. |
 | `MAX_TURNS` | `6` | Wordle's 6-guess limit. |
+| `MAX_COMPLETION_TOKENS` | `1024` | Output-token cap per model turn. At 256, turns that reason before guessing were cut off mid-sentence with no tool call, ending the game early. |
 
 ## What's in this folder
 

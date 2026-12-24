@@ -26,6 +26,7 @@ from env import WordleSkyRLEnv  # noqa: E402
 
 MODEL = os.environ.get("ROLLOUT_MODEL", "Qwen/Qwen3-Coder-480B-A35B-Instruct:together")
 MAX_TURNS = int(os.environ.get("MAX_TURNS", "6"))
+MAX_COMPLETION_TOKENS = int(os.environ.get("MAX_COMPLETION_TOKENS", "1024"))
 
 SYSTEM = """You are playing Wordle.
 
@@ -75,7 +76,7 @@ def main() -> int:
         for turn in range(1, MAX_TURNS + 1):
             print(f"──── turn {turn} ────────────────────────────────────────")
             r = llm.chat.completions.create(
-                model=MODEL, messages=messages, max_completion_tokens=256
+                model=MODEL, messages=messages, max_completion_tokens=MAX_COMPLETION_TOKENS
             )
             action = r.choices[0].message.content or ""
             print(f"[assistant] {action}")

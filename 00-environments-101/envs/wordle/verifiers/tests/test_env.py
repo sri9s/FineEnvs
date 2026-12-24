@@ -72,3 +72,15 @@ def test_a_guess_after_a_loss_cannot_turn_it_into_a_win():
     lost = tk.reward
     tk.guess("crane")
     assert tk.reward == pytest.approx(lost)
+
+
+def test_game_left_unfinished_scores_zero():
+    """In training a turn without a tool call ends the episode. The game is then unfinished, and it
+    must score 0, below even a lost game, so the model is never paid for stopping without guessing."""
+    tk = WordleToolkit()
+    tk.reset(answer="stone")
+    assert tk.reward == 0.0  # no guess at all
+    tk.guess("stare")  # 3 greens: a loss with this guess would score 0.3
+    tk.guess("stile")
+    assert not tk._game.done
+    assert tk.reward == 0.0

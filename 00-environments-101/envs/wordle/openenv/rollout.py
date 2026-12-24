@@ -30,6 +30,7 @@ load_dotenv(REPO_ROOT / ".env")
 ENV_URL = os.environ.get("OPENENV_URL", "https://fineenvs-wordle-openenv.hf.space")
 MODEL = os.environ.get("ROLLOUT_MODEL", "Qwen/Qwen3-Coder-480B-A35B-Instruct:together")
 MAX_TURNS = int(os.environ.get("MAX_TURNS", "8"))   # 6 guesses + a couple of slack turns
+MAX_COMPLETION_TOKENS = int(os.environ.get("MAX_COMPLETION_TOKENS", "1024"))
 
 SYSTEM = """You are playing Wordle. The hidden word is exactly 5 lowercase letters.
 
@@ -91,7 +92,7 @@ def main() -> int:
         for turn in range(1, MAX_TURNS + 1):
             print(f"──── turn {turn} ────────────────────────────────────────")
             r = llm.chat.completions.create(
-                model=MODEL, messages=messages, tools=tools, max_completion_tokens=256
+                model=MODEL, messages=messages, tools=tools, max_completion_tokens=MAX_COMPLETION_TOKENS
             )
             msg = r.choices[0].message
             if msg.content:
